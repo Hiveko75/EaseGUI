@@ -15,7 +15,6 @@
     "gui.components.SplashRendererMixin",
     "gui.container.AbstractContainerScreenMixin",
     "gui.container.AbstractRecipeBookScreenMixin",
-    "gui.container.RecipeBookComponentMixin",
     "gui.pip.PictureInPictureRendererMixin",
     "gui.pip.PipRenderStateMixin",
     "renderer.GameRendererMixin",

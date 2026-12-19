@@ -5,7 +5,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.weyne1.easegui.api.animation.AnimationProfile;
 import net.weyne1.easegui.client.extension.ContainerScreenExtension;
-import net.weyne1.easegui.client.extension.RecipeBookComponentExtension;
 import net.weyne1.easegui.client.extension.RecipeBookScreenExtension;
 import net.weyne1.easegui.client.animation.AnimationScope;
 import net.weyne1.easegui.client.animation.AnimationSystem;
@@ -31,11 +30,12 @@ public class ContainerAnimator {
         if (screen instanceof RecipeBookScreenExtension recipeScreen) {
             RecipeBookComponent<?> book = recipeScreen.easegui$getRecipeBookComponent();
             if (book != null && book.isVisible()) {
-                RecipeBookComponentExtension accessor = (RecipeBookComponentExtension) book;
-                minX = Math.min(minX, accessor.easegui$getXOrigin());
-                minY = Math.min(minY, accessor.easegui$getYOrigin());
-                maxX = Math.max(maxX, accessor.easegui$getXOrigin() + RecipeBookComponent.IMAGE_WIDTH);
-                maxY = Math.max(maxY, accessor.easegui$getYOrigin() + RecipeBookComponent.IMAGE_HEIGHT);
+                // 26.4: the recipe book is a widget placed at what getXOrigin()/getYOrigin() used to return
+                // ((screen width - 147) / 2 - xOffset, (screen height - 166) / 2), and those two methods are gone
+                minX = Math.min(minX, book.getX());
+                minY = Math.min(minY, book.getY());
+                maxX = Math.max(maxX, book.getX() + RecipeBookComponent.IMAGE_WIDTH);
+                maxY = Math.max(maxY, book.getY() + RecipeBookComponent.IMAGE_HEIGHT);
             }
         }
 
