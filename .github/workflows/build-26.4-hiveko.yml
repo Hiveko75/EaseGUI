@@ -1,0 +1,65 @@
+# Hiveko's unofficial EaseGUI build for Minecraft 26.4 (Fabric), until the author publishes a 26.4 version.
+# Started by hand only.
+name: Build 26.4 Fabric (Hiveko)
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the jar as a pre-release of this fork
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+env:
+  RELEASE_TAG: 1.0.0+26.4-hiveko.1
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup JDK 25
+        uses: actions/setup-java@v4
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v5
+
+      - name: Build
+        run: |
+          chmod +x ./gradlew
+          ./gradlew :fabric:build --stacktrace
+
+      - name: Check jar
+        run: |
+          ls -l fabric/build/libs
+          JAR=$(ls fabric/build/libs/*.jar | grep -v -e sources -e dev -e raw)
+          unzip -p "$JAR" fabric.mod.json
+
+      - name: Upload jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: easegui-26.4-fabric
+          path: |
+            fabric/build/libs/*.jar
+            !fabric/build/libs/*-dev.jar
+            !fabric/build/libs/*-sources.jar
+            !fabric/build/libs/*-raw.jar
+          retention-days: 14
+
+      - name: Release
+        if: ${{ inputs.publish }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then echo "release $RELEASE_TAG exists"; exit 0; fi
+          JAR=$(ls fabric/build/libs/*.jar | grep -v -e sources -e dev -e raw)
+          gh release create "$RELEASE_TAG" $JAR --target "$GITHUB_SHA" --prerelease \
+            --title "EaseGUI 1.0.0 for Minecraft 26.4 (Fabric, unofficial build ${RELEASE_TAG##*-})" \
+            --notes "Unofficial build of EaseGUI by Weyne1 (LGPLv3) for Minecraft 26.4.1, Fabric, made for the Vanilla Finest modpack until EaseGUI has an official 26.4 version. Changes from the author's 26.3.x branch: the drawing calls and hooks follow 26.4's screen drawing (no mouse position or frame time passed to screens and widgets, GuiPipeline in place of RenderPipelines, Math.clamp in place of Mth.clamp). The source is on the hiveko-26.4 branch of this fork."
