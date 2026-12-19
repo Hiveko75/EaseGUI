@@ -30,7 +30,7 @@ public abstract class ScreenMixin {
     @Shadow protected abstract void extractBlurredBackground(GuiGraphicsExtractor graphics);
 
     @WrapMethod(method = "extractRenderStateWithTooltipAndSubtitles")
-    private void easegui$wrapScreenRender(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, Operation<Void> original) {
+    private void easegui$wrapScreenRender(GuiGraphicsExtractor graphics, Operation<Void> original) {
         Screen currentScreen = (Screen) (Object) this;
         ScreenStateTracker.markScreenRendered(currentScreen);
 
@@ -41,13 +41,13 @@ public abstract class ScreenMixin {
             try (AnimationScope ignored = ContainerAnimator.beginContainer(currentScreen, graphics)) {
                 AnimationContext.pushParentAnimation();
                 try {
-                    original.call(graphics, mouseX, mouseY, a);
+                    original.call(graphics);
                 } finally {
                     AnimationContext.popParentAnimation();
                 }
             }
         } else {
-            original.call(graphics, mouseX, mouseY, a);
+            original.call(graphics);
         }
     }
 

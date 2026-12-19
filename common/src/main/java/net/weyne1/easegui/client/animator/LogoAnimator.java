@@ -1,6 +1,6 @@
 package net.weyne1.easegui.client.animator;
 
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.util.Util;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.LogoRenderer;
@@ -136,7 +136,7 @@ public class LogoAnimator {
     }
 
     private static void drawLogoTexture(GuiGraphicsExtractor graphics, Identifier texture, int x, int y) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, 0.0f, 0.0f,
+        graphics.blit(GuiPipeline.TEXTURED, texture, x, y, 0.0f, 0.0f,
                 LogoRendererAccessor.easegui$getLogoWidth(),
                 LogoRendererAccessor.easegui$getLogoHeight(),
                 LogoRendererAccessor.easegui$getLogoWidth(),
@@ -144,7 +144,7 @@ public class LogoAnimator {
     }
 
     private static void drawEditionTexture(GuiGraphicsExtractor graphics, int x, int y) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, LogoRenderer.MINECRAFT_EDITION, x, y, 0.0f, 0.0f,
+        graphics.blit(GuiPipeline.TEXTURED, LogoRenderer.MINECRAFT_EDITION, x, y, 0.0f, 0.0f,
                 LogoRendererAccessor.easegui$getEditionWidth(),
                 LogoRendererAccessor.easegui$getEditionHeight(),
                 LogoRendererAccessor.easegui$getEditionWidth(),

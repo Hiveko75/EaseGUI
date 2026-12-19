@@ -77,8 +77,11 @@ public abstract class EaseGUIAbstractSplitScreen extends Screen {
     protected void extractOverlay(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {}
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTick = graphics.partialTicks();
 
         // Вертикальный разделитель по центру экрана
         graphics.fill(halfWidth - 1, 50, halfWidth + 1, this.height - 45, LINE_COLOR);

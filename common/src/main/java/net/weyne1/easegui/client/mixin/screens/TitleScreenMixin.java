@@ -20,7 +20,7 @@ public class TitleScreenMixin {
 
 
     @Inject(method = "extractRenderState", at = @At("HEAD"))
-    private void easegui$disableVanillaFading(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+    private void easegui$disableVanillaFading(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         var titleSettings = ConfigManager.getConfig().screens.get("title");
 
         if (titleSettings != null && titleSettings.enabled) {
@@ -53,10 +53,10 @@ public class TitleScreenMixin {
             method = "extractRenderState",
             at = @At(
                     value = "INVOKE",
-                    target = "Lcom/mojang/realmsclient/gui/screens/RealmsNotificationsScreen;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V"
+                    target = "Lcom/mojang/realmsclient/gui/screens/RealmsNotificationsScreen;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"
             )
     )
-    private void easegui$suppressRealmsNotifications(RealmsNotificationsScreen instance, GuiGraphicsExtractor graphics, int xm, int ym, float a, Operation<Void> original
+    private void easegui$suppressRealmsNotifications(RealmsNotificationsScreen instance, GuiGraphicsExtractor graphics, Operation<Void> original
     ) {
         var titleSettings = ConfigManager.getConfig().screens.get("title");
 
@@ -64,6 +64,6 @@ public class TitleScreenMixin {
             return;
         }
 
-        original.call(instance, graphics, xm, ym, a);
+        original.call(instance, graphics);
     }
 }

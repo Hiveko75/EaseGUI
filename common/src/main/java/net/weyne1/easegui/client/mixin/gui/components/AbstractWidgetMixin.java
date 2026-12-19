@@ -39,22 +39,22 @@ public abstract class AbstractWidgetMixin implements WidgetExtension {
     }
 
     @WrapMethod(method = "extractRenderState")
-    private void easegui$wrapWidgetRender(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, Operation<Void> original) {
+    private void easegui$wrapWidgetRender(GuiGraphicsExtractor graphics, Operation<Void> original) {
         AbstractWidget widget = (AbstractWidget) (Object) this;
 
-        if (!widget.visible || AnimationContext.isAnimationDisabled() || this.easegui$excluded) {
-            original.call(graphics, mouseX, mouseY, a);
+        if (!widget.isVisible() || AnimationContext.isAnimationDisabled() || this.easegui$excluded) {
+            original.call(graphics);
             return;
         }
 
         WidgetCategory category = this.easegui$getCategory();
         if (category == WidgetCategory.UNKNOWN || category == WidgetCategory.EXCLUDED) {
-            original.call(graphics, mouseX, mouseY, a);
+            original.call(graphics);
             return;
         }
 
         try (AnimationScope ignored = WidgetAnimator.beginWidget(widget, graphics, category, this.easegui$animationState)) {
-            original.call(graphics, mouseX, mouseY, a);
+            original.call(graphics);
         }
     }
 }

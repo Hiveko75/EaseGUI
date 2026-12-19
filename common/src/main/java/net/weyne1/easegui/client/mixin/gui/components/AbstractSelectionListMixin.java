@@ -23,10 +23,10 @@ public abstract class AbstractSelectionListMixin {
             method = "extractListItems",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/gui/components/AbstractSelectionList;extractItem(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIFLnet/minecraft/client/gui/components/AbstractSelectionList$Entry;)V"
+                    target = "Lnet/minecraft/client/gui/components/AbstractSelectionList;extractItem(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/components/AbstractSelectionList$Entry;)V"
             )
     )
-    private void easegui$wrapRenderItem(AbstractSelectionList<?> instance, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, @Coerce Object entry, Operation<Void> original) {
+    private void easegui$wrapRenderItem(AbstractSelectionList<?> instance, GuiGraphicsExtractor graphics, @Coerce Object entry, Operation<Void> original) {
         LayoutElement element = (LayoutElement) entry;
         int left = this.getRowLeft();
         int width = this.getRowWidth();
@@ -36,7 +36,7 @@ public abstract class AbstractSelectionListMixin {
         try (AnimationScope ignored = ListItemAnimator.beginListItems(graphics, top, left, width, height)) {
             AnimationContext.pushParentAnimation();
             try {
-                original.call(instance, graphics, mouseX, mouseY, a, entry);
+                original.call(instance, graphics, entry);
             } finally {
                 AnimationContext.popParentAnimation();
             }

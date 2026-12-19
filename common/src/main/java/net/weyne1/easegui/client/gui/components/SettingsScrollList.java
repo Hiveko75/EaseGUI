@@ -94,7 +94,10 @@ public class SettingsScrollList extends ContainerObjectSelectionList<SettingsScr
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean isHovered, float partialTick) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean isHovered) {
+            int mouseX = graphics.mouseX();
+            int mouseY = graphics.mouseY();
+            float partialTick = graphics.partialTicks();
             Font font = Minecraft.getInstance().font;
             int startY = this.getContentY() + HEADER_HEIGHT - font.lineHeight - HEADER_PADDING;
             graphics.centeredText(font, this.text, this.getContentXMiddle(), startY, HEADER_COLOR);
@@ -116,10 +119,13 @@ public class SettingsScrollList extends ContainerObjectSelectionList<SettingsScr
         }
 
         @Override
-        public void extractContent(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean isHovered, float partialTick) {
+        public void extractContent(@NonNull GuiGraphicsExtractor graphics, boolean isHovered) {
+            int mouseX = graphics.mouseX();
+            int mouseY = graphics.mouseY();
+            float partialTick = graphics.partialTicks();
             widget.setX(this.getContentX() + SCROLLBAR_WIDTH_GAP / 2);
             widget.setY(this.getContentY());
-            widget.extractRenderState(graphics, mouseX, mouseY, partialTick);
+            widget.extractRenderState(graphics);
         }
 
         @Override
@@ -149,15 +155,18 @@ public class SettingsScrollList extends ContainerObjectSelectionList<SettingsScr
         }
 
         @Override
-        public void extractContent(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean isHovered, float partialTick) {
+        public void extractContent(@NonNull GuiGraphicsExtractor graphics, boolean isHovered) {
+            int mouseX = graphics.mouseX();
+            int mouseY = graphics.mouseY();
+            float partialTick = graphics.partialTicks();
             button1.setX(this.getContentX() + SCROLLBAR_WIDTH_GAP / 2);
             button1.setY(this.getContentY());
 
             button2.setX(button1.getX() + button1.getWidth() + ELEMENT_SPACING);
             button2.setY(this.getContentY());
 
-            button1.extractRenderState(graphics, mouseX, mouseY, partialTick);
-            button2.extractRenderState(graphics, mouseX, mouseY, partialTick);
+            button1.extractRenderState(graphics);
+            button2.extractRenderState(graphics);
         }
 
         @Override
@@ -187,14 +196,17 @@ public class SettingsScrollList extends ContainerObjectSelectionList<SettingsScr
         }
 
         @Override
-        public void extractContent(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean isHovered, float partialTick) {
+        public void extractContent(@NonNull GuiGraphicsExtractor graphics, boolean isHovered) {
+            int mouseX = graphics.mouseX();
+            int mouseY = graphics.mouseY();
+            float partialTick = graphics.partialTicks();
             label.setX(this.getContentX() + SCROLLBAR_WIDTH_GAP / 2);
             label.setY(this.getContentY());
             field.setX(label.getX() + label.getWidth() + ELEMENT_SPACING);
             field.setY(this.getContentY());
 
-            label.extractRenderState(graphics, mouseX, mouseY, partialTick);
-            field.extractRenderState(graphics, mouseX, mouseY, partialTick);
+            label.extractRenderState(graphics);
+            field.extractRenderState(graphics);
         }
 
         @Override
@@ -231,7 +243,10 @@ public class SettingsScrollList extends ContainerObjectSelectionList<SettingsScr
         }
 
         @Override
-        public void extractContent(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean isHovered, float partialTick) {
+        public void extractContent(@NonNull GuiGraphicsExtractor graphics, boolean isHovered) {
+            int mouseX = graphics.mouseX();
+            int mouseY = graphics.mouseY();
+            float partialTick = graphics.partialTicks();
             label.setX(this.getContentX() + SCROLLBAR_WIDTH_GAP / 2);
             label.setY(this.getContentY());
 
@@ -241,9 +256,9 @@ public class SettingsScrollList extends ContainerObjectSelectionList<SettingsScr
             field2.setX(field1.getX() + field1.getWidth() + ELEMENT_SPACING);
             field2.setY(this.getContentY());
 
-            label.extractRenderState(graphics, mouseX, mouseY, partialTick);
-            field1.extractRenderState(graphics, mouseX, mouseY, partialTick);
-            field2.extractRenderState(graphics, mouseX, mouseY, partialTick);
+            label.extractRenderState(graphics);
+            field1.extractRenderState(graphics);
+            field2.extractRenderState(graphics);
         }
 
         @Override
@@ -297,7 +312,10 @@ public class SettingsScrollList extends ContainerObjectSelectionList<SettingsScr
         }
 
         @Override
-        public void extractContent(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean isHovered, float partialTick) {
+        public void extractContent(@NonNull GuiGraphicsExtractor graphics, boolean isHovered) {
+            int mouseX = graphics.mouseX();
+            int mouseY = graphics.mouseY();
+            float partialTick = graphics.partialTicks();
             long now = Util.getMillis();
 
             final float TARGET_ALPHA = 0.15f;
@@ -329,12 +347,12 @@ public class SettingsScrollList extends ContainerObjectSelectionList<SettingsScr
 
             labelWidget.setX(startX + LABEL_PADDING);
             labelWidget.setY(startY);
-            labelWidget.extractRenderState(graphics, mouseX, mouseY, partialTick);
+            labelWidget.extractRenderState(graphics);
 
             int buttonX = startX + availWidth - buttonWidth;
             button.setX(buttonX);
             button.setY(startY);
-            button.extractRenderState(graphics, mouseX, mouseY, partialTick);
+            button.extractRenderState(graphics);
         }
 
         @Override

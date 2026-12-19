@@ -2,7 +2,7 @@ package net.weyne1.easegui.client.gui.preview;
 
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 
 public class AbstractContainerPreview implements PreviewContentRenderer {
@@ -34,6 +34,6 @@ public class AbstractContainerPreview implements PreviewContentRenderer {
         int color = enabled ? 0xFFFFFFFF : 0xFF555555;
         int size = (int) (256 * SCALE_FACTOR);
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, CONTAINER_BACKGROUND, x, y, 0.0F, 0.0F, width, height, size, size, color);
+        graphics.blit(GuiPipeline.TEXTURED, CONTAINER_BACKGROUND, x, y, 0.0F, 0.0F, width, height, size, size, color);
     }
 }

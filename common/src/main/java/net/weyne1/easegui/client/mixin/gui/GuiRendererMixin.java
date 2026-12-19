@@ -2,7 +2,7 @@ package net.weyne1.easegui.client.mixin.gui;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.GuiItemAtlas;
 import net.minecraft.client.gui.render.GuiRenderer;
@@ -23,7 +23,7 @@ public class GuiRendererMixin {
             at = @At(value = "NEW", target = "Lnet/minecraft/client/renderer/state/gui/BlitRenderState;")
     )
     private BlitRenderState easegui$applyStoredAlphaToItems(
-            RenderPipeline pipeline, TextureSetup textureSetup, Matrix3x2fc pose,
+            GuiPipeline pipeline, TextureSetup textureSetup, Matrix3x2fc pose,
             int x0, int y0, int x1, int y1, float u0, float u1, float v0, float v1, int color,
             ScreenRectangle scissorArea, ScreenRectangle bounds,
             Operation<BlitRenderState> original,

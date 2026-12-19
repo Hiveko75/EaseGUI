@@ -17,7 +17,7 @@ public class AdvancementsScreenMixin {
 
     // Main window animation
     @WrapMethod(method = "extractRenderState")
-    private void easegui$wrapRenderWindow(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, Operation<Void> original) {
+    private void easegui$wrapRenderWindow(GuiGraphicsExtractor graphics, Operation<Void> original) {
         AdvancementsScreen screen = (AdvancementsScreen) (Object) this;
 
         try (AnimationScope scope = AdvancementsAnimator.beginWindow(screen, graphics)) {
@@ -26,7 +26,7 @@ public class AdvancementsScreenMixin {
             }
 
             try {
-                original.call(graphics, mouseX, mouseY, a);
+                original.call(graphics);
             } finally {
                 if (scope.isAnimating()) {
                     AnimationContext.popParentAnimation();
@@ -37,9 +37,9 @@ public class AdvancementsScreenMixin {
 
     @WrapOperation(
             method = "extractRenderState",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/Screen;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V")
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/Screen;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V")
     )
-    private void easegui$ignoreSuperWidgetsInWindowScope(AdvancementsScreen instance, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, Operation<Void> original) {
+    private void easegui$ignoreSuperWidgetsInWindowScope(AdvancementsScreen instance, GuiGraphicsExtractor graphics, Operation<Void> original) {
         AnimationScope currentScope = AnimationContext.getCurrentScope();
 
         if (currentScope.isAnimating()) {
@@ -51,7 +51,7 @@ public class AdvancementsScreenMixin {
             }
 
             try {
-                original.call(instance, graphics, mouseX, mouseY, a);
+                original.call(instance, graphics);
             } finally {
                 if (hadParent) {
                     AnimationContext.pushParentAnimation();
@@ -59,20 +59,20 @@ public class AdvancementsScreenMixin {
                 currentScope.resume();
             }
         } else {
-            original.call(instance, graphics, mouseX, mouseY, a);
+            original.call(instance, graphics);
         }
     }
 
     // Tab animation (bg)
     @WrapOperation(
             method = "extractWindow",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/advancements/AdvancementTab;extractTab(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIIIZ)V")
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/advancements/AdvancementTab;extractTab(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIZ)V")
     )
-    private void easegui$wrapDrawTab(AdvancementTab tab, GuiGraphicsExtractor graphics, int xo, int yo, int mouseX, int mouseY, boolean selected, Operation<Void> original) {
+    private void easegui$wrapDrawTab(AdvancementTab tab, GuiGraphicsExtractor graphics, int xo, int yo, boolean selected, Operation<Void> original) {
         AdvancementsScreen screen = (AdvancementsScreen) (Object) this;
 
         try (AnimationScope ignored = AdvancementsAnimator.beginTab(screen, graphics, tab.getIndex())) {
-            original.call(tab, graphics, xo, yo, mouseX, mouseY, selected);
+            original.call(tab, graphics, xo, yo, selected);
         }
     }
 
