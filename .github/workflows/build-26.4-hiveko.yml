@@ -58,8 +58,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then echo "release $RELEASE_TAG exists"; exit 0; fi
+          # a fixed build replaces the earlier one under the same tag
           JAR=$(ls fabric/build/libs/*.jar | grep -v -e sources -e dev -e raw)
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then gh release delete "$RELEASE_TAG" --cleanup-tag --yes; sleep 5; fi
           gh release create "$RELEASE_TAG" $JAR --target "$GITHUB_SHA" --prerelease \
             --title "EaseGUI 1.0.0 for Minecraft 26.4 (Fabric, unofficial build ${RELEASE_TAG##*-})" \
-            --notes "Unofficial build of EaseGUI by Weyne1 (LGPLv3) for Minecraft 26.4.1, Fabric, made for the Vanilla Finest modpack until EaseGUI has an official 26.4 version. Changes from the author's 26.3.x branch: the drawing calls and hooks follow 26.4's screen drawing (no mouse position or frame time passed to screens and widgets, GuiPipeline in place of RenderPipelines, Math.clamp in place of Mth.clamp). The source is on the hiveko-26.4 branch of this fork."
+            --notes "Unofficial build of EaseGUI by Weyne1 (LGPLv3) for Minecraft 26.4.1, Fabric, made for the Vanilla Finest modpack until EaseGUI has an official 26.4 version. Changes from the author's 26.3.x branch: the drawing calls and hooks follow 26.4's screen drawing (no mouse position or frame time passed to screens and widgets, GuiPipeline in place of RenderPipelines, Math.clamp in place of Mth.clamp, the recipe book's place read from the widget). The source is on the hiveko-26.4 branch of this fork."
